@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="design"/>
+        <attribute name="authors" value="Ana Computers"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-12-05 10:22:48 PM"/>
+        <attribute name="created" value="QW5hIENvbXB1dGVycztERVNLVE9QLUNCMDFCQTE7MjAyNi0xMi0wNTswOToyODowMCBQTTszNTQw"/>
+        <attribute name="edited" value="QW5hIENvbXB1dGVycztERVNLVE9QLUNCMDFCQTE7MjAyNi0xMi0wNTsxMDoyMjo0OCBQTTs0OzM2NDk="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="names" type="String" array="True" size="100"/>
+            <declare name="points" type="Integer" array="True" size="100"/>
+            <declare name="count, choice" type="Integer" array="False" size=""/>
+            <assign variable="count" expression="0"/>
+            <do expression="choice != 0">
+                <output expression="&quot;1. Toglogch nemeh | 2. Jagsaalt | 3. Haih | 4. Erembeleh | 0. Garah&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <input variable="(names[count])"/>
+                        <input variable="(points[count])"/>
+                        <assign variable="count" expression="count + 1"/>
+                    </then>
+                    <else>
+                        <if expression="choice == 3">
+                            <then>
+                                <call expression="searchPlayer(names, points, count)"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Songolt biellee&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </do>
+        </body>
+    </function>
+    <function name="searchPlayer" type="None" variable="name">
+        <parameters>
+            <parameter name="count" type="Integer" array="False"/>
+            <parameter name="names" type="String" array="True"/>
+        </parameters>
+        <body>
+            <declare name="target" type="String" array="False" size=""/>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <declare name="found" type="Boolean" array="False" size=""/>
+            <assign variable="found" expression="false"/>
+            <output expression="&quot;Haih ner oruulna uu:&quot;" newline="True"/>
+            <input variable="target"/>
+            <for variable="i" start="0" end="count-1" direction="inc" step="1">
+                <if expression="names[i] == target">
+                    <then>
+                        <output expression="names[i]" newline="True"/>
+                        <assign variable="found" expression="true"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="found == false">
+                <then>
+                    <output expression="&quot;Toglogch oldsongui&quot;" newline="True"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
